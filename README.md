@@ -33,6 +33,11 @@ The project uses **GitHub Actions** to automatically test and deploy your code:
 ---
 ## Demo
 https://drive.google.com/file/d/1lvbYDkrQInniqjTrAGrdHPKwKpHHZ_mU/view?usp=sharing
+
+## UI
+
+<img width="1904" height="848" alt="image" src="https://github.com/user-attachments/assets/9be62964-bef8-424f-9e58-dd63cf37cda0" />
+
 ## Project Structure
 
 ```text

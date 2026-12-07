@@ -10,7 +10,31 @@ function saveProducts(products) {
 function getLoggedInUser() {
   return JSON.parse(localStorage.getItem("user"));
 }
+function logoutUser(redirectTo = "login.html") {
+  localStorage.removeItem("user");
+  updateAuthUI();
+  if (redirectTo) {
+    window.location.href = redirectTo;
+  }
+}
 
+function updateAuthUI() {
+  const user = getLoggedInUser();
+  const logoutBtn = document.getElementById("logout-btn");
+  const authStatus = document.getElementById("auth-user-label");
+
+  if (logoutBtn) {
+    logoutBtn.style.display = user ? "inline-block" : "none";
+  }
+
+  if (authStatus) {
+    authStatus.textContent = user ? `Hi, ${user.name || user.email}` : "";
+  }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  updateAuthUI();
+});
 function autoDetectProductTitle() {
   const url = document.getElementById("imageUrl").value;
   const nameInput = document.getElementById("productName");
